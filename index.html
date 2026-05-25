@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Subhasis Karmakar – Plant Biotechnologist | Genome Editing Researcher</title>
+<style>
+:root {
+  --green-dark:  #1a3d2e;
+  --green-mid:   #2d6a4f;
+  --green-light: #40916c;
+  --gold:        #c9a84c;
+  --gold-light:  #e8c97a;
+  --cream:       #fdf8f0;
+  --paper:       #ffffff;
+  --text-dark:   #1c1c1c;
+  --text-mid:    #3d4a3e;
+  --text-muted:  #7a8a7c;
+  --border:      #d4e0d6;
+  --f-display:   Georgia, "Times New Roman", serif;
+  --f-body:      "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-serif:     Georgia, "Times New Roman", serif;
+  --radius:      8px;
+  --gap:         1.4rem;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--f-body); background: var(--cream); color: var(--text-dark); line-height: 1.65; font-size: 15px; }
+a { color: var(--green-mid); text-decoration: none; }
+a:hover { color: var(--gold); text-decoration: underline; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0f2a1e 0%, #1a3d2e 55%, #2d6a4f 100%);
+  color: #fff; padding: 3.5rem 2rem 2.8rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 60%, rgba(201,168,76,.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(64,145,108,.18) 0%, transparent 45%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1050px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-top { display: flex; align-items: flex-start; gap: 2rem; }
+.hero-photo {
+  width: 108px; height: 108px; border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+  background: linear-gradient(135deg, #2d6a4f, #40916c);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--f-display); font-size: 2.2rem; font-weight: 700; color: var(--gold-light);
+  letter-spacing: -.02em;
+}
+.hero-text { flex: 1; }
+.hero-badge {
+  display: inline-block;
+  font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+  text-transform: none;
+  color: var(--gold-light);
+  border: 1px solid rgba(201,168,76,.45);
+  padding: .28rem .85rem; border-radius: 20px;
+  margin-bottom: .85rem;
+}
+.hero-name {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700; letter-spacing: -.01em; color: #fff; line-height: 1.1;
+}
+.hero-title {
+  font-family: var(--f-serif); font-size: 1.08rem;
+  color: rgba(255,255,255,.82); margin-top: .35rem; font-style: italic;
+}
+.hero-affil { font-size: .83rem; color: rgba(255,255,255,.52); margin-top: .22rem; }
+.hero-contact { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; margin-top: 1.1rem; }
+.hero-contact a { font-size: .8rem; color: rgba(255,255,255,.78); display: flex; align-items: center; gap: .3rem; }
+.hero-contact a:hover { color: var(--gold-light); text-decoration: none; }
+
+/* STATS */
+.hero-stats { display: flex; flex-wrap: wrap; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.5rem; }
+.stat { flex: 1; min-width: 130px; text-align: center; padding: 0 1rem; border-right: 1px solid rgba(255,255,255,.12); }
+.stat:last-child { border-right: none; }
+.stat-num { display: block; font-family: var(--f-display); font-size: 2.3rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+.stat-lbl { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.48); margin-top: .28rem; }
+
+/* LAYOUT */
+.layout { display: grid; grid-template-columns: 282px 1fr; gap: var(--gap); max-width: 1100px; margin: 1.8rem auto 3rem; padding: 0 1.4rem; }
+
+/* CARDS */
+.card {
+  background: var(--paper); border-radius: var(--radius);
+  padding: 1.3rem 1.4rem;
+  box-shadow: 0 1px 3px rgba(26,61,46,.08), 0 4px 14px rgba(26,61,46,.05);
+  margin-bottom: var(--gap); border: 1px solid var(--border);
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .45s ease, transform .45s ease, box-shadow .25s;
+}
+.card.visible { opacity: 1; transform: translateY(0); }
+.card:hover { box-shadow: 0 4px 20px rgba(26,61,46,.13); }
+.card-title {
+  font-family: var(--f-display); font-size: .92rem; font-weight: 700;
+  color: var(--green-dark); text-transform: uppercase; letter-spacing: .08em;
+  border-bottom: 2px solid var(--gold); padding-bottom: .4rem; margin-bottom: .95rem;
+}
+
+/* SIDEBAR */
+.edu-list { list-style: none; display: flex; flex-direction: column; gap: .95rem; }
+.edu-deg  { font-weight: 600; color: var(--text-dark); font-size: .87rem; }
+.edu-inst { font-size: .81rem; color: var(--text-mid); }
+.edu-year { font-size: .75rem; color: var(--text-muted); margin-top: .08rem; }
+.tag-list { list-style: none; display: flex; flex-direction: column; gap: .38rem; }
+.tag-list li { font-size: .83rem; color: var(--text-mid); padding-left: .82rem; position: relative; }
+.tag-list li::before { content:""; position: absolute; left: 0; top: .55em; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+.skill-group { margin-bottom: .8rem; }
+.skill-head { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--green-mid); font-weight: 600; margin-bottom: .28rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: .28rem; }
+.skill-tags span {
+  background: #eef5f0; color: var(--green-dark);
+  font-size: .71rem; padding: .18rem .46rem;
+  border-radius: 4px; border: 1px solid #cce0d5;
+  cursor: default; transition: background .16s, color .16s, transform .16s;
+}
+.skill-tags span:hover { background: var(--green-dark); color: var(--gold-light); border-color: var(--green-dark); transform: translateY(-2px); }
+.ach-list { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+.ach-list li { font-size: .83rem; color: var(--text-mid); display: flex; align-items: flex-start; gap: .45rem; }
+.badge { background: var(--green-dark); color: var(--gold-light); font-size: .63rem; font-weight: 700; padding: .13rem .38rem; border-radius: 3px; white-space: nowrap; letter-spacing: .04em; flex-shrink: 0; }
+.id-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+.id-list li { font-size: .83rem; color: var(--text-mid); }
+.id-list strong { color: var(--text-dark); }
+
+/* MAIN CONTENT */
+.profile-text { font-family: var(--f-serif); font-size: .99rem; color: var(--text-mid); line-height: 1.78; }
+.exp-item { margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px dashed var(--border); }
+.exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.exp-meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .28rem; margin-bottom: .18rem; }
+.exp-role { font-weight: 600; font-size: .9rem; color: var(--green-dark); }
+.exp-year { font-size: .74rem; color: var(--text-muted); background: #f0f5f2; padding: .12rem .45rem; border-radius: 3px; }
+.exp-org  { font-size: .83rem; color: var(--green-mid); font-weight: 500; margin-bottom: .28rem; }
+.exp-desc { font-size: .84rem; color: var(--text-muted); line-height: 1.58; }
+
+/* Publications */
+.pub-note { font-size: .78rem; color: var(--text-muted); margin-bottom: .9rem; }
+.pub-category { font-size: .69rem; text-transform: uppercase; letter-spacing: .1em; color: var(--green-mid); font-weight: 600; margin: 1.1rem 0 .55rem; padding-bottom: .28rem; border-bottom: 1px solid #e0ebe3; }
+.pub-list { list-style: decimal; list-style-position: outside; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .85rem; margin-bottom: .45rem; }
+.pub-list li { font-size: .84rem; color: var(--text-mid); line-height: 1.6; }
+.pub-authors { display: block; color: var(--text-dark); font-weight: 600; }
+.pub-title   { display: block; font-style: italic; font-family: var(--f-serif); }
+.pub-journal { display: block; font-size: .77rem; color: var(--text-muted); margin-top: .08rem; }
+.pub-if      { display: inline-block; background: var(--green-dark); color: var(--gold-light); font-size: .66rem; font-weight: 700; padding: .09rem .42rem; border-radius: 3px; margin-top: .18rem; letter-spacing: .03em; }
+.pub-doi     { display: inline-block; font-size: .71rem; color: var(--green-mid); margin-top: .1rem; margin-left: .35rem; }
+
+.train-list { list-style: none; display: flex; flex-direction: column; gap: .72rem; }
+.train-list li { font-size: .85rem; color: var(--text-mid); padding-left: .95rem; position: relative; line-height: 1.58; }
+.train-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--gold); font-size: .78rem; top: .04em; }
+
+/* Patent tag */
+.patent-tag { display: inline-block; background: #fff3cd; color: #7a5c00; font-size: .65rem; font-weight: 700; padding: .1rem .4rem; border-radius: 3px; border: 1px solid #e8c97a; margin-left: .35rem; vertical-align: middle; }
+
+/* FOOTER */
+.footer { text-align: center; padding: 1.4rem 1rem 2rem; font-size: .76rem; color: var(--text-muted); border-top: 1px solid var(--border); background: #f4f8f5; }
+
+/* RESPONSIVE */
+@media (max-width: 740px) {
+  .layout { grid-template-columns: 1fr; }
+  .hero-top { flex-direction: column; align-items: center; text-align: center; }
+  .hero-contact { justify-content: center; }
+  .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+}
+@media print {
+  .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; opacity: 1; transform: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero" style="background-position-y: 0px;">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-photo" style="background:none; overflow:hidden; padding:0;"><img src="data:image/jpeg;base64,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" alt="Dr. Subhasis Karmakar" style="width:100%; height:100%; object-fit:cover; border-radius:50%;"></div>
+      <div class="hero-text">
+        <div class="hero-badge">M.Sc., Ph.D. in Botany &nbsp;·&nbsp; Plant Genome Editing &amp; Biotechnology</div>
+        <h1 class="hero-name">Dr. Subhasis Karmakar</h1>
+        <p class="hero-title">Researcher &nbsp;·&nbsp; Plant Biotechnology &amp; Genome Editing</p>
+        <p class="hero-affil">Kolkata, India &nbsp;·&nbsp; Willing to relocate</p>
+        <div class="hero-contact">
+          <a href="mailto:subhasis85botany@gmail.com">✉ subhasis85botany@gmail.com</a>
+          <a href="mailto:wildlife09@gmail.com">✉ wildlife09@gmail.com</a>
+          <a href="tel:+919163581140">☎ +91 9163581140</a>
+          <a href="tel:+918334801820">☎ +91 8334801820</a>
+          <a href="https://scholar.google.com/citations?user=e7450E8AAAAJ&hl=en" target="_blank">🎓 Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-1460-7095" target="_blank">🔗 ORCID</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" data-target="22" data-suffix="+">0</span>
+        <span class="stat-lbl">Journal Articles</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-target="9" data-suffix="+">0</span>
+        <span class="stat-lbl">Book Chapters</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-target="1" data-suffix="">0</span>
+        <span class="stat-lbl">Patent Granted</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-target="8" data-suffix="+">0</span>
+        <span class="stat-lbl">Years Post-doc Exp.</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-target="2025" data-suffix="">0</span>
+        <span class="stat-lbl">ICAR Tech of the Year</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+
+    <!-- ══════════ SIDEBAR ══════════ -->
+    <aside class="sidebar">
+
+      <!-- Education -->
+      <section class="card">
+        <h2 class="card-title">Education</h2>
+        <ul class="edu-list">
+          <li>
+            <div class="edu-deg">Ph.D. in Botany</div>
+            <div class="edu-inst">University of Calcutta, Dept. of Botany, Kolkata</div>
+            <div class="edu-year">2017 &nbsp;·&nbsp; Supervisor: Dr. Karabi Datta &amp; Prof. S.K. Datta</div>
+            <div class="edu-year" style="font-style:italic; margin-top:.18rem;">Thesis: Development of sheath blight resistance transgenic rice by gene pyramiding</div>
+          </li>
+          <li>
+            <div class="edu-deg">M.Sc. in Botany</div>
+            <div class="edu-inst">University of Calcutta, India</div>
+            <div class="edu-year">2008 &nbsp;·&nbsp; Specialization: Plant Biotechnology</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Research Expertise / Skills -->
+      <section class="card">
+        <h2 class="card-title">Research Expertise</h2>
+        <div class="skill-group">
+          <div class="skill-head">Molecular Biology</div>
+          <div class="skill-tags">
+            <span>Molecular Cloning</span><span>PCR / qPCR</span><span>Gel Electrophoresis</span>
+            <span>Vector Construction</span><span>Transient Expression</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-head">Plant Biotechnology</div>
+          <div class="skill-tags">
+            <span>CRISPR/Cas9</span><span>Base Editing</span><span>Prime Editing</span>
+            <span>TnpB Genome Editing</span><span>Agrobacterium Transformation</span>
+            <span>Protoplast Isolation</span><span>Transgenic Screening</span>
+            <span>Plant Tissue Culture</span><span>DNA/RNA Extraction</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-head">Omics &amp; Biochemistry</div>
+          <div class="skill-tags">
+            <span>Transcriptomics</span><span>Proteomics</span><span>Metabolomics</span>
+            <span>2DE &amp; LC-MS/MS</span><span>Enzyme Assays</span><span>ROS Quantification</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-head">Microscopy &amp; Imaging</div>
+          <div class="skill-tags">
+            <span>Confocal Microscopy</span><span>GFP Imaging</span><span>SEM (Zeiss EVO10)</span>
+            <span>DAB / NBT Staining</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-head">Physiological Techniques</div>
+          <div class="skill-tags">
+            <span>Chlorophyll Fluorescence</span><span>AAS (Hydride-based)</span><span>LC-MS</span>
+            <span>PEA Analyzer</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academic Awards -->
+      <section class="card">
+        <h2 class="card-title">Academic Awards</h2>
+        <ul class="ach-list">
+          <li><span class="badge">2009</span> Qualified CSIR-UGC NET, Govt. of India</li>
+          <li><span class="badge">2009</span> Qualified GATE, Govt. of India</li>
+          <li><span class="badge">2014</span> Qualified ICAR-NET (ASRB, Govt. of India)</li>
+          <li><span class="badge">2015</span> Qualified ICAR-NET (ASRB, Govt. of India)</li>
+          <li><span class="badge">2025</span> ICAR Technology of the Year — Novel sgRNA scaffolds for plant genome editing &amp; Protoplast isolation protocol</li>
+        </ul>
+      </section>
+
+      <!-- IDs & Profiles -->
+      <section class="card">
+        <h2 class="card-title">Profiles &amp; IDs</h2>
+        <ul class="id-list">
+          <li><strong>ORCID</strong><br><a href="https://orcid.org/0000-0002-1460-7095" target="_blank">0000-0002-1460-7095</a></li>
+          <li><strong>Google Scholar</strong><br><a href="https://scholar.google.com/citations?user=e7450E8AAAAJ&hl=en" target="_blank">View Profile</a></li>
+          <li><strong>Addgene Plasmids</strong><br>
+            <a href="https://www.addgene.org/215333/" target="_blank">pKb-TnpB1 (#215333)</a><br>
+            <a href="https://www.addgene.org/215334/" target="_blank">pKb-TnpB2 (#215334)</a>
+          </li>
+          <li><strong>Date of Birth</strong><br>09 January 1985</li>
+        </ul>
+      </section>
+
+      <!-- Patents -->
+      <section class="card">
+        <h2 class="card-title">Patents</h2>
+        <ul class="tag-list">
+          <li>
+            <strong>Granted</strong> — Systems and Methods for Targeted Genome Editing in Plants
+            <span class="patent-tag">GRANTED</span><br>
+            <span style="font-size:.75rem; color:var(--text-muted);">Patent No. 570650 | App. 202211049676 | Filed: 31/08/2022 | Granted: 15/09/2025</span>
+          </li>
+          <li>
+            <strong>Filed</strong> — Intronized TnpB Nuclease and Truncated Right-End RNA for Genome Editing in Plants
+            <span class="patent-tag" style="background:#e8f5e9;color:#1a3d2e;">FILED</span><br>
+            <span style="font-size:.75rem; color:var(--text-muted);">App. No. 202511048240</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- News & Recognition -->
+      <section class="card">
+        <h2 class="card-title">News &amp; Recognition</h2>
+        <ul class="tag-list">
+          <li><em>The Hindu</em> — ICAR Team Develops Tool Small Enough to Edit Plant Genomes</li>
+          <li><em>Genetic Engineering &amp; Biotechnology News</em> — Power of Small for Plant Genome Editing</li>
+          <li><em>Phys.org</em> — Tiny TnpB: Next-Generation Genome Editing Tool for Plants Unveiled</li>
+          <li><em>Nature Article</em> — Mini Genome Editor for Better Crop Improvements</li>
+          <li><em>ISAAA Crop Biotech Update</em> — Indian Researchers Develop a Miniature Plant Genome Editing Tool</li>
+          <li><em>Biotech Express Magazine</em> — ICAR-NRRI Develops a Miniature Plant Genome Editing Tool</li>
+        </ul>
+      </section>
+
+    </aside><!-- /sidebar -->
+
+    <!-- ══════════ MAIN CONTENT ══════════ -->
+    <div class="main-content">
+
+      <!-- Profile Summary -->
+      <section class="card visible">
+        <h2 class="card-title">Professional Summary</h2>
+        <p class="profile-text">
+          Dedicated and skilled researcher with extensive expertise in plant genome editing, plant biotechnology, plant tissue culture, molecular biology, transcriptomics, proteomics, and metabolomics. Research focuses on understanding plant responses to abiotic and biotic stresses, aiming to uncover molecular mechanisms that enhance crop resilience and productivity. Specializes in functional validation of key genes and the development of superior crop varieties through transgenics and precise genome editing. Has contributed to the development of novel genome-editing tools — including a miniature TnpB-based system — enabling precise and targeted genetic modifications for trait improvement. Actively collaborates in multidisciplinary teams, seeking to advance sustainable agriculture using innovative molecular and biotechnological approaches.
+        </p>
+      </section>
+
+      <!-- Postdoctoral Experience -->
+      <section class="card visible">
+        <h2 class="card-title">Postdoctoral Research Experience</h2>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-role">ICAR Research Associate</span>
+            <span class="exp-year">2024 – 2025</span>
+          </div>
+          <div class="exp-org">ICAR – National Rice Research Institute (NRRI), Cuttack, India</div>
+          <p class="exp-desc">Project: Towards understanding the C3-C4 intermediate pathway in Poaceae and functionality of C4 genes in rice.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-role">National Post-Doctoral Fellow (ANRF-N-PDF)</span>
+            <span class="exp-year">2022 – 2024</span>
+          </div>
+          <div class="exp-org">ICAR – National Rice Research Institute (NRRI), Cuttack, India</div>
+          <p class="exp-desc">Project: Development of bacterial blight and sheath blight resistant rice plants through CRISPR/Cas-mediated genome editing of host susceptibility genes.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-role">DBT Research Associate (Biotechnology &amp; Life Sciences)</span>
+            <span class="exp-year">2020 – 2022</span>
+          </div>
+          <div class="exp-org">ICAR – National Rice Research Institute (NRRI), Cuttack, India &nbsp;·&nbsp; DBT Research Associateship Program (Individual)</div>
+          <p class="exp-desc">Project: CRISPR/Cas-mediated base editing of susceptibility gene promoters to develop bacterial blight- and sheath blight-resistant rice plants avoiding pleiotropic effects.</p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-role">DBT Research Associate-I</span>
+            <span class="exp-year">2017 – 2019</span>
+          </div>
+          <div class="exp-org">University of Calcutta, Department of Biotechnology (DBT-COE), Kolkata</div>
+          <p class="exp-desc">Project: Translational Research on Transgenic Crops (Phase II).</p>
+        </div>
+      </section>
+
+      <!-- PhD Research Highlights -->
+      <section class="card visible">
+        <h2 class="card-title">Ph.D. Research Highlights</h2>
+        <p class="exp-desc" style="margin-bottom:.75rem;"><strong>Thesis:</strong> Development of sheath blight resistance transgenic rice by gene pyramiding | University of Calcutta (2017)</p>
+        <ul class="train-list">
+          <li>Isolated and cloned a green tissue-specific promoter, PD54O-544 from rice and PEPC from maize.</li>
+          <li>Cloned the ORFs of <em>OsCHI11</em> and <em>OsOXO4</em> from rice and <em>AtNPR1</em> from <em>Arabidopsis</em> into the pCAMBIA1301 vector under tissue-specific promoter control.</li>
+          <li>Developed pyramided gene constructs: (A) OsCHI11 + OsOXO4; (B) OsCHI11 + AtNPR1.</li>
+          <li>Performed <em>Agrobacterium</em>-mediated transformation of pyramided constructs into rice cultivars BR-29 and Jaldi-13.</li>
+          <li>Conducted molecular characterization of transgenic plants and bioassays to evaluate enhanced resistance against sheath blight.</li>
+        </ul>
+      </section>
+
+      <!-- Journal Publications -->
+      <section class="card visible">
+        <h2 class="card-title">Journal Publications</h2>
+        <p class="pub-note">Selected peer-reviewed articles. <strong>Bold</strong> indicates corresponding/lead author.</p>
+
+        <div class="pub-category">2026</div>
+        <ol class="pub-list">
+          <li>
+            <span class="pub-authors">Karmakar S., Avinash S.P., and Selvaraj S.</span>
+            <span class="pub-title">Breaking the Yield-Immunity Trade-Off: OsPIL1 Integrates Light Signals to Coordinate Rice Growth and Blast Resistance, and Its Breeding Implications.</span>
+            <span class="pub-journal">Plant, Cell &amp; Environment, 49: 2095–2097.</span>
+            <span class="pub-if">IF: 6.3</span>
+            <a class="pub-doi" href="https://doi.org/10.1111/pce.70373" target="_blank">DOI →</a>
+          </li>
+        </ol>
+
+        <div class="pub-category">2025</div>
+        <ol class="pub-list">
+          <li>
+            <span class="pub-authors">Karmakar S., Selvaraj S., Mondal S., Gayen D. and Baig M.J.</span>
+            <span class="pub-title">Multi-omics reveals DEAD-box RNA helicase 20 as key protein enhancing wilt resistance in transgenic chickpea.</span>
+            <span class="pub-journal">Plant Cell Reports, 44(12): 289.</span>
+            <span class="pub-if">IF: 4.5</span>
+            <a class="pub-doi" href="https://doi.org/10.1007/s00299-025-03675-8" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Karmakar S., Avinash S.P., Selvaraj S. and Baig M.J.</span>
+            <span class="pub-title">Solving the Defense–Yield Dilemma in Crop Plants.</span>
+            <span class="pub-journal">Plant, Cell &amp; Environment.</span>
+            <span class="pub-if">IF: 6.3</span>
+            <a class="pub-doi" href="https://doi.org/10.1111/pce.70043" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Gayen D., Kumar S., Barua P., Lande N.V., Karmakar S., et al.</span>
+            <span class="pub-title">OsDUF2488 acts synergistically with OsPrx1.1, regulates ROS metabolism and promotes dehydration tolerance in rice.</span>
+            <span class="pub-journal">Plant Biotechnology Journal.</span>
+            <span class="pub-if">IF: 10.5</span>
+            <a class="pub-doi" href="https://doi.org/10.1111/pbi.70182" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Samal P., Karmakar S., Bal A., Chakraborti M., Leach J.E., Molla K.A., Kar M.K. and Mukherjee A.K.</span>
+            <span class="pub-title">Differential Proteomic Analysis Reveals Key Players in Rice Resistance to Rhizoctonia solani Pathogenesis.</span>
+            <span class="pub-journal">Plant Physiology and Biochemistry, p.110352.</span>
+            <span class="pub-if">IF: 5.7</span>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.plaphy.2025.110352" target="_blank">DOI →</a>
+          </li>
+        </ol>
+
+        <div class="pub-category">2024</div>
+        <ol class="pub-list">
+          <li>
+            <span class="pub-authors">Karmakar S., Panda D., Panda S., Dash M., Saha R., Das P., Avinash S.P., Shih J., Yang Y., Nayak A.K. and Baig M.J.</span>
+            <span class="pub-title">A miniature alternative to Cas9 and Cas12: transposon-associated TnpB mediates targeted genome editing in plants.</span>
+            <span class="pub-journal">Plant Biotechnology Journal, 22(10): 2950.</span>
+            <span class="pub-if">IF: 10.5</span>
+            <a class="pub-doi" href="https://doi.org/10.1111/pbi.14416" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Karmakar S., Panda D., Behera D., Saha R., Baig M.J. and Molla K.A.</span>
+            <span class="pub-title">Adaptation of bacterial natural single guide RNA (tracr-L) for efficient plant genome editing.</span>
+            <span class="pub-journal">Plant Cell Reports, 43(12): 291.</span>
+            <span class="pub-if">IF: 4.5</span>
+            <a class="pub-doi" href="https://doi.org/10.1007/s00299-024-03371-z" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Karmakar S., Selvaraj S., Gayen D. and Baig M.J.</span>
+            <span class="pub-title">A Detailed Proteomics and Metabolomics Landscape Sheds Light on the Mechanistic Insights Into the Resistance Response of Transgenic Pigeon Pea Against Wilt Stress.</span>
+            <span class="pub-journal">Plant, Cell &amp; Environment.</span>
+            <span class="pub-if">IF: 6.3</span>
+            <a class="pub-doi" href="https://doi.org/10.1111/pce.15261" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Panda D., Karmakar S., Dash M., Tripathy S.K., Das P., Banerjee S., Qi Y., Samantaray S., Mohapatra P.K., Baig M.J. and Molla K.A.</span>
+            <span class="pub-title">Optimized protoplast isolation and transfection with a breakpoint: accelerating Cas9/sgRNA cleavage efficiency validation in monocot and dicot.</span>
+            <span class="pub-journal">Abiotech, 5(2): 151–168.</span>
+            <span class="pub-if">IF: 5.1</span>
+            <a class="pub-doi" href="https://doi.org/10.1007/s42994-024-00139-7" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Goyal L., Kaur M., Mandal M., Panda D., Karmakar S., Molla K.A. and Bhatia D.</span>
+            <span class="pub-title">Potential gene editing targets for developing haploid inducer stocks in rice and wheat with high haploid induction frequency.</span>
+            <span class="pub-journal">3 Biotech, 14(1): 14.</span>
+            <span class="pub-if">IF: 2.9</span>
+            <a class="pub-doi" href="https://doi.org/10.1007/s13205-023-03857-9" target="_blank">DOI →</a>
+          </li>
+        </ol>
+
+        <div class="pub-category">2022 – 2023</div>
+        <ol class="pub-list">
+          <li>
+            <span class="pub-authors">Karmakar S., Das P., Panda D., Xie K., Baig M.J. and Molla K.A.</span>
+            <span class="pub-title">A detailed landscape of CRISPR-Cas-mediated plant disease and pest management.</span>
+            <span class="pub-journal">Plant Science, 323: 111376.</span>
+            <span class="pub-if">IF: 4.1</span>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.plantsci.2022.111376" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Behera D., Swain A., Karmakar S., Dash M., Swain P., Baig M.J. and Molla K.A.</span>
+            <span class="pub-title">Overexpression of Setaria italica phosphoenolpyruvate carboxylase gene in rice positively impacts photosynthesis and agronomic traits.</span>
+            <span class="pub-journal">Plant Physiology and Biochemistry, 194: 169–181.</span>
+            <span class="pub-if">IF: 5.7</span>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.plaphy.2022.11.011" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Sharma P., Pandey A., Malviya R., Dey S., Karmakar S. and Gayen D.</span>
+            <span class="pub-title">Genome editing for improving nutritional quality, post-harvest shelf life and stress tolerance of fruits, vegetables, and ornamentals.</span>
+            <span class="pub-journal">Frontiers in Genome Editing, 5: 1094965.</span>
+            <span class="pub-if">IF: 4.4</span>
+            <a class="pub-doi" href="https://doi.org/10.3389/fgeed.2023.1094965" target="_blank">DOI →</a>
+          </li>
+        </ol>
+
+        <div class="pub-category">2019 – 2021</div>
+        <ol class="pub-list">
+          <li>
+            <span class="pub-authors">Karmakar S., Datta K., Molla K.A., Gayen D., Das K., Sarkar S.N. and Datta S.K.</span>
+            <span class="pub-title">Proteo-metabolomic investigation of transgenic rice unravels metabolic alterations and accumulation of novel proteins potentially involved in defence against Rhizoctonia solani.</span>
+            <span class="pub-journal">Scientific Reports, 9(1): 10461.</span>
+            <span class="pub-if">IF: 3.9</span>
+            <a class="pub-doi" href="https://doi.org/10.1038/s41598-019-46885-3" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Karmakar S., Molla K.A., Gayen D., Karmakar A., Das K., Sarkar S.N., Datta K. and Datta S.K.</span>
+            <span class="pub-title">Development of a rapid and highly efficient Agrobacterium-mediated transformation system for pigeon pea [Cajanus cajan (L.) Millsp].</span>
+            <span class="pub-journal">GM Crops &amp; Food, 10(2): 115–138.</span>
+            <span class="pub-if">IF: 4.7</span>
+            <a class="pub-doi" href="https://doi.org/10.1080/21645698.2019.1625653" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Molla K.A., Karmakar S., Molla J., Bajaj P., Varshney R.K., Datta S.K. and Datta K.</span>
+            <span class="pub-title">Understanding sheath blight resistance in rice: the road behind and the road ahead.</span>
+            <span class="pub-journal">Plant Biotechnology Journal, 18(4): 895–915.</span>
+            <span class="pub-if">IF: 10.5</span>
+            <a class="pub-doi" href="https://doi.org/10.1111/pbi.13312" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Molla K.A., Qi Y., Karmakar S. and Baig M.J.</span>
+            <span class="pub-title">Base editing landscape extends to perform transversion mutation.</span>
+            <span class="pub-journal">Trends in Genetics, 36(12): 899–901.</span>
+            <span class="pub-if">IF: 16.3</span>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.tig.2020.09.001" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Swain A., Behera D., Karmakar S., Dash M., Dash B.P., Swain P., Molla K.A. and Baig M.J.</span>
+            <span class="pub-title">Morphophysiological alterations in transgenic rice lines expressing PPDK and ME genes from the C4 model Setaria italica.</span>
+            <span class="pub-journal">Journal of Plant Physiology, 264: 153482.</span>
+            <span class="pub-if">IF: 4.1</span>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.jplph.2021.153482" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Das K., Datta K., Karmakar S. and Datta S.K.</span>
+            <span class="pub-title">Antimicrobial peptides-small but mighty weapons for plants to fight phytopathogens.</span>
+            <span class="pub-journal">Protein and Peptide Letters, 26(10): 720–742.</span>
+            <span class="pub-if">IF: 1.1</span>
+          </li>
+        </ol>
+
+        <div class="pub-category">2013 – 2016</div>
+        <ol class="pub-list">
+          <li>
+            <span class="pub-authors">Karmakar S., Molla K.A., Chanda P.K., Sarkar S.N., Datta S.K. and Datta K.</span>
+            <span class="pub-title">Green tissue-specific co-expression of chitinase and oxalate oxidase 4 genes in rice for enhanced resistance against sheath blight.</span>
+            <span class="pub-journal">Planta, 243(1): 115–130.</span>
+            <span class="pub-if">IF: 3.8</span>
+            <a class="pub-doi" href="https://doi.org/10.1007/s00425-015-2398-x" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Molla K.A., Karmakar S., Chanda P.K., Sarkar S.N., Datta S.K. and Datta K.</span>
+            <span class="pub-title">Tissue-specific expression of Arabidopsis NPR1 gene in rice for sheath blight resistance without compromising phenotypic cost.</span>
+            <span class="pub-journal">Plant Science, 250: 105–114.</span>
+            <span class="pub-if">IF: 4.1</span>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.plantsci.2016.06.005" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Ghosh S., Molla K.A., Karmakar S., Datta S.K. and Datta K.</span>
+            <span class="pub-title">Enhanced resistance to late blight pathogen conferred by expression of rice oxalate oxidase 4 gene in transgenic potato.</span>
+            <span class="pub-journal">Plant Cell, Tissue and Organ Culture (PCTOC), 126(3): 429–437.</span>
+            <span class="pub-if">IF: 2.4</span>
+          </li>
+          <li>
+            <span class="pub-authors">Ganguly M., Molla K.A., Karmakar S., Datta K. and Datta S.K.</span>
+            <span class="pub-title">Development of pod borer-resistant transgenic chickpea using a pod-specific and a constitutive promoter-driven fused cry1Ab/Ac gene.</span>
+            <span class="pub-journal">Theoretical and Applied Genetics, 127(12): 2555–2565.</span>
+            <span class="pub-if">IF: 4.2</span>
+            <a class="pub-doi" href="https://doi.org/10.1007/s00122-014-2397-5" target="_blank">DOI →</a>
+          </li>
+          <li>
+            <span class="pub-authors">Molla K.A., Karmakar S., Chanda P.K., Ghosh S., Sarkar S.N., Datta S.K. and Datta K.</span>
+            <span class="pub-title">Rice oxalate oxidase gene driven by green tissue-specific promoter increases tolerance to sheath blight pathogen (Rhizoctonia solani) in transgenic rice.</span>
+            <span class="pub-journal">Molecular Plant Pathology, 14(9): 910–922.</span>
+            <span class="pub-if">IF: 4.9</span>
+            <a class="pub-doi" href="https://doi.org/10.1111/mpp.12055" target="_blank">DOI →</a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Book Chapters -->
+      <section class="card visible">
+        <h2 class="card-title">Book Chapters</h2>
+        <ol class="pub-list">
+          <li>
+            <span class="pub-authors">Karmakar S. and Selvaraj S.</span>
+            <span class="pub-title">MicroRNAs: Mastering Epigenetic Regulation in Plant Stress Responses.</span>
+            <span class="pub-journal">In: Epigenetic Regulations in Plants, pp. 263–276. CRC Press. (2026)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Karmakar S., Panda D., Baig M.J. and Molla K.</span>
+            <span class="pub-title">A Unified Protocol for Genome Editing in Monocot and Dicot Plants Using a Transposon-Associated TnpB System.</span>
+            <span class="pub-journal">In: CRISPR-Cas Methods, Volume 3, pp. 245–260. Springer US. (2025)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Karmakar S., Behera D., Baig M.J. and Molla K.A.</span>
+            <span class="pub-title">In vitro Cas9 cleavage assay to check guide RNA efficiency.</span>
+            <span class="pub-journal">In: CRISPR-Cas Methods, Volume 2, pp. 23–39. Springer US. (2021)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Molla K.A., Karmakar S. and Islam M.T.</span>
+            <span class="pub-title">Wide horizons of CRISPR-Cas-derived technologies for basic biology, agriculture, and medicine.</span>
+            <span class="pub-journal">In: CRISPR-Cas Methods, pp. 1–23. Springer US. (2020)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Karmakar S., Molla K.A. and Molla J.</span>
+            <span class="pub-title">Genetic engineering and genome editing strategies to enhance disease resistance of rice plants: a review of progress and future prospects.</span>
+            <span class="pub-journal">Rice Research for Quality Improvement: Genomics and Genetic Engineering, Volume 2, pp. 35–59. Springer Singapore. (2020)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Gayen D. and Karmakar S.</span>
+            <span class="pub-title">Designing, performing, and analyzing CRISPR-Cas9-mediated genome editing experiments in leguminous plants.</span>
+            <span class="pub-journal">In: CRISPR-Cas Methods, Volume 2, pp. 103–122. Springer US. (2021)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Mondal S., Gayen D. and Karmakar S.</span>
+            <span class="pub-title">Improvement of nutritional quality of rice seed through classical breeding and advance genetic engineering.</span>
+            <span class="pub-journal">Rice Research for Quality Improvement, Volume 2, pp. 541–562. Springer Singapore. (2020)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Molla K.A., Karmakar S., Molla J., Azharudheen M. and Datta K.</span>
+            <span class="pub-title">Oryza meyeriana Baill. In: The Wild Oryza Genomes, pp. 183–192.</span>
+            <span class="pub-journal">Springer. (2018)</span>
+          </li>
+          <li>
+            <span class="pub-authors">Molla K.A., Karmakar S., Molla J., Azharudheen M. and Datta K.</span>
+            <span class="pub-title">Oryza neocaledonica Morat. In: The Wild Oryza Genomes, pp. 203–206.</span>
+            <span class="pub-journal">Springer. (2018)</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- NCBI Sequences -->
+      <section class="card visible">
+        <h2 class="card-title">Sequences Submitted to NCBI</h2>
+        <ul class="train-list">
+          <li><em>Oryza sativa</em> Indica Group cultivar IRBB21 photosystem II 10 kDa polypeptide (D540) gene, promoter region — GenBank (Nucleotide Sequence). Authors: Molla K.A., Karmakar S., et al.</li>
+          <li><em>Oryza sativa</em> Indica Group oxalate oxidase 4 (<em>oxo4</em>) mRNA, complete cds — GenBank (Nucleotide Sequence). Authors: Molla K.A., Karmakar S., et al.</li>
+        </ul>
+      </section>
+
+    </div><!-- /main-content -->
+  </div><!-- /layout -->
+</main>
+
+<footer class="footer">
+  <p>Dr. Subhasis Karmakar &nbsp;·&nbsp; Plant Biotechnology &amp; Genome Editing &nbsp;·&nbsp; Kolkata, India &nbsp;·&nbsp; Updated May 2026</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var cards = document.querySelectorAll(".card");
+  var sidebar = document.querySelector(".sidebar");
+  var mainContent = document.querySelector(".main-content");
+  function setDelays(container, base) {
+    if (!container) return;
+    container.querySelectorAll(".card").forEach(function (c, i) { c.dataset.delay = base + i * 70; });
+  }
+  setDelays(sidebar, 0);
+  setDelays(mainContent, 100);
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          setTimeout(function () { entry.target.classList.add("visible"); }, parseInt(entry.target.dataset.delay || 0));
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+    cards.forEach(function (c) { obs.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add("visible"); });
+  }
+  var statNums = document.querySelectorAll(".stat-num[data-target]");
+  function animateCounter(el) {
+    var target = parseInt(el.dataset.target, 10);
+    var suffix = el.dataset.suffix || "";
+    var duration = 1300; var start = null;
+    function tick(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + (progress >= 1 ? suffix : "");
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window) {
+    var cObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animateCounter(entry.target); cObs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(function (el) { cObs.observe(el); });
+  } else {
+    statNums.forEach(function (el) { animateCounter(el); });
+  }
+  var hero = document.querySelector(".hero");
+  if (hero) {
+    window.addEventListener("scroll", function () {
+      hero.style.backgroundPositionY = (window.scrollY * 0.18) + "px";
+    }, { passive: true });
+  }
+})();
+</script>
+
+</body></html>
